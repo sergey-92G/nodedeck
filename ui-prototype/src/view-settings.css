@@ -1,0 +1,46 @@
+.view-settings{position:relative;flex:none}
+.view-settings-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(310px,calc(100vw - 32px));max-height:min(520px,60dvh);overflow-y:auto;box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 40px #0002;color:var(--text)}
+.view-settings-heading,.view-settings-panel>label,.view-settings-panel fieldset label,.view-settings-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.view-settings-heading{margin-bottom:8px}.view-settings-panel label{font-size:12px;margin:8px 0}.view-settings-panel select{width:140px;min-height:32px;padding:4px 8px;background:var(--soft);color:inherit;border:1px solid var(--line);border-radius:6px}.view-settings-panel small{font-size:10px;color:var(--muted)}
+.view-settings-panel fieldset{border:0;border-top:1px solid var(--line);margin:12px 0 8px;padding:8px 0 0}.view-settings-panel legend{font-size:11px;color:var(--muted)}.view-settings-panel input{accent-color:var(--accent);width:16px;height:16px}.view-settings-panel select:disabled{opacity:.5}
+.card-display{--display-gap:8px}.card-display[data-card-gap="normal"]{--display-gap:16px}
+.shell .card-display .app-grid:not(.list-view){grid-template-columns:repeat(auto-fill,minmax(min(100%,max(150px,var(--display-track))),1fr));gap:var(--display-gap)}
+.shell .card-display .app-grid.list-view{gap:var(--display-gap)}
+.shell .card-display .app-grid>*{min-width:0}
+.shell .card-display[data-card-address="false"] .compact-service-tile .endpoint-address,
+.shell .card-display[data-card-protocol="false"] .compact-service-tile .protocol,
+.shell .card-display[data-card-group="false"] .compact-service-tile .service-group-label,
+.shell .card-display[data-card-credentials="false"] .compact-service-tile .service-access-count{display:none!important}
+.shell .card-display[data-card-group="true"] .compact-service-tile .service-group-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.shell .card-display[data-card-group="true"] .compact-service-tile .service-group-tags{flex-wrap:wrap;overflow:hidden}
+.shell .card-display .compact-service-tile .app-link h3{-webkit-line-clamp:2}
+.shell .card-display[data-card-title="1"] .compact-service-tile .app-link h3{-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block}
+/* Stable rows keep all tile content aligned at every column count. */
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile{container:display-tile / inline-size;height:163px;min-height:163px;box-sizing:border-box;grid-template-columns:minmax(0,1fr);grid-template-rows:40px 20px 26px 30px;align-content:space-between;padding:10px;gap:3px}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-top{display:grid;grid-template-columns:26px minmax(0,1fr) 24px;grid-template-rows:40px;gap:6px;align-items:start;padding:0;min-height:0}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-top>.app-icon{width:26px;height:26px;grid-column:1;grid-row:1}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-top>.app-link{grid-column:2;grid-row:1;width:100%;min-width:0;margin:0;padding:0}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-top>.card-actions{grid-column:3;grid-row:1}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-actions .icon-button{width:24px;height:26px}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .app-link h3{font-size:12px;line-height:18px;overflow-wrap:anywhere}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .card-footer{grid-column:1/-1;grid-row:2;min-height:0;flex-wrap:nowrap}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .endpoint{max-width:100%;min-width:0}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .service-metadata{grid-column:1/-1;grid-row:3}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .service-group-tags{display:none}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .service-open{grid-column:1/-1;grid-row:4;justify-content:center;min-width:0}
+.shell .card-display .app-grid:not(.list-view) .compact-service-tile .service-open .primary-button{width:100%;max-width:100%;box-sizing:border-box;justify-content:center;white-space:nowrap}
+
+.compact-service-tile .service-metadata,.compact-service-tile .service-meta-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.compact-service-tile .service-meta-actions{margin-left:auto}
+.compact-service-tile .service-meta-actions .star-button{width:24px;height:26px;padding:0;display:grid;place-items:center}
+.shell .card-display .group-board .compact-service-tile .service-group-label{display:none}
+.copy-label-short{display:none}
+.shell .card-display .app-grid:not(.list-view) .draggable-card>.drag-handle{top:53px;right:10px;opacity:0}
+.shell .card-display .app-grid:not(.list-view) .draggable-card:hover>.drag-handle,.shell .card-display .app-grid:not(.list-view) .draggable-card:focus-within>.drag-handle{opacity:1}
+.shell .card-display[data-card-density="normal"] .app-grid:not(.list-view) .compact-service-tile{padding:12px}
+.shell .card-display .list-view .compact-service-tile .service-group-tags:empty{display:none}
+@container display-tile (max-width:210px){
+ .compact-service-tile .copy-label-full{display:none}
+ .compact-service-tile .copy-label-short{display:inline}
+}
+.shell .card-display .group-board .list-view .compact-service-tile .service-group-tags{display:none}

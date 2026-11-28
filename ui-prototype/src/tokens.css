@@ -1,0 +1,68 @@
+/* NodeDeck design tokens. Components consume semantic roles in every theme. */
+:root {
+  --font-caption: 11px;
+  --font-small: 12px;
+  --font-body: 14px;
+  --font-title: 16px;
+  --font-section: 20px;
+  --font-page: 28px;
+  --radius-small: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --control-height: 36px;
+  --accent-ink: var(--accent);
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, #000);
+  --border-strong: color-mix(in srgb, var(--text) 22%, var(--surface));
+  --success: #23825c;
+  --success-soft: #e7f4ed;
+  --warning: #a06516;
+  --warning-soft: #fff2dd;
+  --danger: #bd354b;
+  --danger-soft: #fcebef;
+  --info: #326cba;
+  --info-soft: #e9f1fd;
+  --shadow-dialog: 0 16px 64px #14132224;
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --text: #252536;
+  --muted: #6f7082;
+  --line: #e9eaf1;
+  --accent: #7855d8;
+  --soft: #f0ebfb;
+  --hover: #f9f8fd;
+  --shadow: 0 8px 24px #29213b05;
+  --radius: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --accent-ink: color-mix(in srgb, var(--accent) 60%, #fff);
+  --success: #6ac89c;
+  --success-soft: #203c32;
+  --warning: #e8b868;
+  --warning-soft: #403526;
+  --danger: #f18b9c;
+  --danger-soft: #422c36;
+  --info: #87b4f4;
+  --info-soft: #26394e;
+  --shadow-dialog: 0 16px 64px #0006;
+  --bg: #181921;
+  --surface: #22232f;
+  --text: #e4e2ed;
+  --muted: #9593a8;
+  --line: #323340;
+  --soft: #342c49;
+  --hover: #282534;
+  --shadow: 0 8px 24px #00000008;
+}
+
+@media (pointer: coarse) {
+  :root { --control-height: 44px; }
+}

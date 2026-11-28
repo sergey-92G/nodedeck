@@ -1,0 +1,16 @@
+services:
+  netdash:
+    build: .
+    ports:
+      - "127.0.0.1:${NETDASH_HOST_PORT:-18787}:18787"
+    environment:
+      NETDASH_SCAN_DISABLED: "${NETDASH_SCAN_DISABLED:-true}"
+      NETDASH_SCAN_CIDR: "${NETDASH_SCAN_CIDR:-}"
+      NETDASH_STARTUP_ENRICH_ENABLED: "${NETDASH_STARTUP_ENRICH_ENABLED:-false}"
+      NETDASH_NETWORK_WAN_LOOKUP: "${NETDASH_NETWORK_WAN_LOOKUP:-false}"
+      NETDASH_REPOSITORY_URL: "${NETDASH_REPOSITORY_URL:-}"
+    volumes:
+      - netdash-data:/data
+
+volumes:
+  netdash-data:
