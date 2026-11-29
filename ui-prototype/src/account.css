@@ -1,0 +1,16 @@
+.account-avatar{border:0;cursor:pointer;font:inherit;flex-shrink:0}
+.account-avatar:focus-visible{outline:2px solid var(--accent,#22c55e);outline-offset:3px}
+.account-dialog{width:min(560px,calc(100vw - 24px))}
+.account-dialog h2,.account-dialog h3{margin:0}
+.account-tabs,.account-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.account-tabs{margin:20px 0 16px}
+.account-tabs button[aria-pressed=true]{background:var(--soft)}
+.account-section{display:grid;gap:12px;min-width:0}
+.account-section h3{display:flex;align-items:center;gap:8px}
+.account-section p{margin:0;line-height:1.6}
+.account-section>.primary-button{justify-self:start}
+.account-backups{display:grid;gap:8px;max-height:320px;overflow:auto}
+.account-backup{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e5e7eb);flex-wrap:wrap}
+.account-backup strong,.account-backup small{display:block}
+.account-backup strong{font-size:13px}
+.account-footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#e5e7eb)}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "NodeDeck — доступы",
+  "version": "1.1.1",
+  "description": "Вход в приложения с учётными данными из вашего NodeDeck.",
+  "permissions": ["storage", "activeTab", "scripting", "clipboardWrite"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "Доступы NodeDeck", "default_popup": "popup.html"}
+}

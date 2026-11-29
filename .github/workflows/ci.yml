@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nodedeck-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: bash -n install.sh
+      - run: python3 scripts/check-container.py
+
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      release_tag: ${{ steps.registry.outputs.release_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test the installer with the release image
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          candidate="$image:sha-$GITHUB_SHA"
+          docker build --target release --build-arg "SOURCE_COMMIT=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "$candidate" .
+          directory="$RUNNER_TEMP/nodedeck-install"
+          bash install.sh "$directory" "$candidate"
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:18787/ui/
+          compose=(docker compose --env-file "$directory/.env" -f "$directory/compose.yaml")
+          container=$("${compose[@]}" ps -q netdash)
+          test -n "$container"
+          bash install.sh "$directory"
+          test "$("${compose[@]}" ps -q netdash)" = "$container"
+      - name: Publish verified image to GHCR
+        id: registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "main moved; skipping publication for $GITHUB_SHA"
+            exit 0
+          fi
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          candidate="$image:sha-$GITHUB_SHA"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker push "$candidate"
+          docker tag "$candidate" "$image:main"
+          docker push "$image:main"
+
+          version=$(sed -nE 's/^VERSION = "([0-9]+\.[0-9]+\.[0-9]+)"$/v\1/p' app/config.py)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ ! -f ".github/release-notes/$version.md" ]]; then
+            exit 0
+          fi
+          tagged=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$version" \
+            --jq ".[] | select(.ref == \"refs/tags/$version\") | .object.sha")
+          if [[ -n "$tagged" && "$tagged" != "$GITHUB_SHA" ]]; then
+            echo "Release $version already belongs to $tagged."
+            exit 0
+          fi
+          docker tag "$candidate" "$image:$version"
+          docker push "$image:$version"
+          echo "release_tag=$version" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: publish
+    if: needs.publish.outputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.publish.outputs.release_tag }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.parents | length')" = 0
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "NodeDeck $VERSION" --notes-file ".github/release-notes/$VERSION.md" --latest

@@ -1,0 +1,19 @@
+name: nodedeck-demo
+
+services:
+  ui:
+    build: .
+    ports:
+      - "127.0.0.1:18792:18787"
+    environment:
+      NETDASH_SEED_DEMO: "true"
+      NETDASH_SCAN_CIDR: "192.0.2.0/24"
+      NETDASH_SCAN_DISABLED: "true"
+      NETDASH_DISCOVERY_ENABLED: "false"
+      NETDASH_STARTUP_ENRICH_ENABLED: "false"
+      NETDASH_NETWORK_WAN_LOOKUP: "false"
+    volumes:
+      - demo-data:/data
+
+volumes:
+  demo-data:

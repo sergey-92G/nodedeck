@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["app/static", "data"]
+
+[tool.ruff.lint]
+# Проверка корректности: pyflakes (F) обнаруживает неизвестные имена, лишние импорты
+# и повторные определения. Правила стиля E/W/I отключены:
+# поздние и условные импорты E402 в проекте используются намеренно.
+select = ["F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Корень проекта доступен для импорта app при обычном запуске pytest.
+pythonpath = ["."]
+
+asyncio_default_fixture_loop_scope = "function"
